@@ -270,3 +270,64 @@
 .noctilucent-sidebar .noctilucent-side-bulk{flex-wrap:nowrap}
 .noctilucent-sidebar .noctilucent-side-bulk button{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .noctilucent-bulk-note-preview{box-sizing:border-box;max-width:min(260px,100%);pointer-events:none;z-index:145}
+/* Office geometry preview: independent, non-interactive overlay. */
+.noctilucent-office-area{position:absolute;box-sizing:border-box;pointer-events:none;z-index:98;border-radius:2px}
+.noctilucent-md-floating-host > .noctilucent-office-special{width:19px;height:19px;padding:0!important;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:1px solid #7778;border-radius:4px;color:#333}
+.noctilucent-md-floating-host > .noctilucent-office-special svg{width:14px;height:14px;pointer-events:none}
+.noctilucent-md-bar [data-office-mode][aria-pressed="true"]{outline:2px solid var(--interactive-accent)}
+
+/* v0.2.5 Hotfix 4: match reader toolbar dimensions to the existing PDF toolbar. */
+.noctilucent-md-floating-host > .noctilucent-md-bar:not(.noctilucent-layout-horizontal):not(.noctilucent-layout-compact){width:auto;max-width:100%}
+.noctilucent-md-floating-host > .noctilucent-md-bar button{min-width:30px;min-height:0;height:25px;padding:3px 5px}
+.noctilucent-md-floating-host > .noctilucent-md-bar .noctilucent-highlight-group button:first-child{font-size:10px;height:22px;min-height:0;padding:1px 3px}
+.noctilucent-md-floating-host > .noctilucent-md-bar .noctilucent-toolbar-palette button{min-width:24px;height:25px;padding:1px 2px;box-sizing:border-box}
+.noctilucent-md-floating-host > .noctilucent-md-bar .noctilucent-layout-toggle{min-width:28px;height:26px;padding:3px 5px}
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-layout-compact > .noctilucent-layout-toggle{width:30px;height:30px;min-width:30px;min-height:30px;padding:5px}
+.noctilucent-md-bar button:not(.noctilucent-layout-toggle) svg{width:17px;height:17px}
+.noctilucent-toolbar .noctilucent-pdf-mode[aria-pressed=true]{outline:2px solid var(--interactive-accent);background:var(--interactive-accent);color:var(--text-on-accent)}
+
+/* v0.2.5 Hotfix 5 — pane-local layout and global size. Only toolbar selectors. */
+.noctilucent-toolbar.noctilucent-layout-two-row,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-layout-two-row{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;width:max-content;max-width:calc(100% - 8px);overflow:auto}
+:is(.noctilucent-toolbar,.noctilucent-md-bar) > .noctilucent-two-row-controls{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:none;width:max-content}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row .noctilucent-highlight-group{flex-direction:row;align-items:center}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row .noctilucent-highlight-group button{width:auto}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row > .noctilucent-two-row-palette-row > .noctilucent-toolbar-palette{display:grid;grid-template-columns:repeat(8,minmax(24px,1fr));max-width:none;gap:4px}
+.noctilucent-two-row-controls > button:first-child{cursor:grab;touch-action:none}
+/* Large matches the pre-Hotfix-4 reader dimensions. Small retains H4. */
+.noctilucent-toolbar.noctilucent-size-large:not(.noctilucent-layout-horizontal):not(.noctilucent-layout-two-row):not(.noctilucent-layout-compact),
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large:not(.noctilucent-layout-horizontal):not(.noctilucent-layout-two-row):not(.noctilucent-layout-compact){width:82px;max-width:calc(100% - 8px)}
+.noctilucent-toolbar.noctilucent-size-large button,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large button{min-width:34px;min-height:30px;height:30px;padding:2px 6px}
+.noctilucent-toolbar.noctilucent-size-large .noctilucent-highlight-group button:first-child,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large .noctilucent-highlight-group button:first-child{font-size:10px;min-height:24px;height:24px;padding:2px}
+.noctilucent-toolbar.noctilucent-size-large .noctilucent-toolbar-palette button,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large .noctilucent-toolbar-palette button{min-width:0;min-height:26px;height:26px;padding:1px 2px}
+.noctilucent-toolbar.noctilucent-size-large .noctilucent-layout-toggle,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large .noctilucent-layout-toggle{min-width:28px;height:26px;padding:3px 5px}
+.noctilucent-toolbar.noctilucent-size-large.noctilucent-layout-compact,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large.noctilucent-layout-compact{width:48px;height:48px;min-width:48px;min-height:48px;max-width:48px;max-height:48px}
+.noctilucent-toolbar.noctilucent-size-large.noctilucent-layout-compact > .noctilucent-layout-toggle,
+.noctilucent-md-floating-host > .noctilucent-md-bar.noctilucent-size-large.noctilucent-layout-compact > .noctilucent-layout-toggle{width:38px;height:38px;min-width:38px;min-height:38px;padding:5px}
+.noctilucent-size-large.noctilucent-layout-compact > .noctilucent-layout-toggle svg{width:19px;height:19px}
+
+/* Wide layouts keep all colors on one row when the pane has room. */
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-size-large.noctilucent-layout-horizontal .noctilucent-toolbar-palette{max-width:none}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-size-large.noctilucent-layout-horizontal .noctilucent-toolbar-palette button{width:28px;min-width:28px}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-size-large.noctilucent-layout-two-row > .noctilucent-two-row-palette-row > .noctilucent-toolbar-palette{grid-template-columns:repeat(8,minmax(28px,1fr))}
+
+/* Two-row toolbar: preserve exactly two rows, even in narrow panes (horizontal scrolling). */
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row > .noctilucent-two-row-palette-row{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:none;width:max-content;min-width:100%}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row > .noctilucent-two-row-palette-row > .noctilucent-toolbar-palette{flex:1;min-width:0}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row > .noctilucent-two-row-controls > button,:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row > .noctilucent-two-row-palette-row > button{flex:none;width:auto}
+:is(.noctilucent-toolbar,.noctilucent-md-bar).noctilucent-layout-two-row .noctilucent-highlight-group{flex:none;flex-wrap:nowrap}
+
+/* Reverse annotation navigation: temporary outline; no layout or focus change. */
+.noctilucent-sidebar .noctilucent-side-item.noctilucent-side-locate{animation:noctilucent-side-locate 1500ms ease-out both;}
+@keyframes noctilucent-side-locate{0%,22%{box-shadow:inset 0 0 0 2px var(--noc-locate-color),inset 0 0 9px color-mix(in srgb,var(--noc-locate-color) 32%,transparent);}100%{box-shadow:inset 0 0 0 0 transparent;}}
+@media(prefers-reduced-motion:reduce){.noctilucent-sidebar .noctilucent-side-item.noctilucent-side-locate{animation:none;box-shadow:inset 0 0 0 2px var(--noc-locate-color);}}
+
+
+/* Compact toolbar remains draggable without changing its layout. */
+.noctilucent-layout-compact > .noctilucent-layout-toggle{cursor:grab;touch-action:none}
+.noctilucent-layout-compact[data-dragging="yes"] > .noctilucent-layout-toggle{cursor:grabbing}
