@@ -1,6 +1,6 @@
 # Noctilucent — Development Changelog
 
-This is the complete English-language record of versions v0.1.1 through v0.2.4, including individual hotfixes, technical limitations, and testing caveats. Entries are ordered from oldest to newest; historical caveats may have changed in later versions. These are development notes, **not proof of completed in-app acceptance testing**.
+This is the complete English-language record of versions v0.1.1 through v0.2.7, including individual hotfixes, technical limitations, and testing caveats. Entries are ordered from oldest to newest; historical caveats may have changed in later versions. These are development notes, **not proof of completed in-app acceptance testing**.
 
 **Language:** English | [Traditional Chinese](CHANGELOG.zh-TW.md) | [Original unabridged record](docs/CHANGELOG.original.md)
 
@@ -408,3 +408,16 @@ In the Noctilucent sidebar, choose **Export highlights and annotations…**. Thi
 - Live reader views independently retain continuous highlighting, toolbar layout, position and color; EPUB tool mode is view-local. PDF drawing and PDF/Markdown erasers remain exclusive.
 - Existing annotation schema and source documents are preserved; back up data.json before upgrading. EPUB and Office remain compatibility previews.
 - Development checks include JavaScript syntax, mock Chromium selection/iframe tests and isolated state tests as described in release notes. Author reports successful multi-view use; full cross-platform, old-data migration and host-viewer regression testing are not certified.
+
+---
+
+## v0.2.7 — Stability & Compatibility Update
+
+- Four floating toolbar layouts (vertical, horizontal, two-row and collapsed), small/large sizing, and a draggable collapsed icon; click to expand.
+- Experimental Word and PowerPoint free notes and rectangular area highlighting, with adaptive high-resolution image capture and Word reflow anchoring/rebinding.
+- Bidirectional navigation between annotations and the open sidebar in PDF, EPUB, Markdown, Word and PowerPoint; visual feedback starts after sidebar scrolling finishes.
+- Improved Markdown nested-list selection and source ordering, and visible-only bulk card opening and placement.
+- Configurable Enter behavior for note editing, with IME and save-failure protection.
+- Configurable backup retention, backup inventory and normal-backup cleanup with recovery snapshots protected.
+
+Automated build and regression checks do not replace live Obsidian testing. Office and EPUB remain experimental. Back up `data.json` before updating.

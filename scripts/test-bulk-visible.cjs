@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const src=fs.readFileSync('src/main.template.js','utf8');
+const methods=src.slice(src.indexOf(' bulkIntersect('),src.indexOf(' async openBulkCards(path)'));
+const notices=[]; const T=x=>x, noctilucentLocale='en', Notice=function(x){notices.push(x)}, officeSpecial=a=>['office-note','office-region'].includes(a.type),sticky=a=>a.type==='office-note';
+const P=eval('(class {'+methods+'})');const p=new P();
+const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+const win={innerWidth:1000,innerHeight:800,getComputedStyle:e=>e.css||{display:'block',visibility:'visible',opacity:'1',overflowX:'visible',overflowY:'visible'}};
+function el(r,parent=null,css=null){return {isConnected:true,ownerDocument:{defaultView:win},parentElement:parent,css,getClientRects:()=>[r],getBoundingClientRect:()=>r,clientLeft:0,clientTop:0,offsetWidth:r.width,offsetHeight:r.height,clientWidth:r.width,clientHeight:r.height,scrollLeft:0,scrollTop:0};}
+const root=el(rect(100,100,700,600)),reading=el(rect(100,150,700,550),root),body=el(rect(120,0,650,1800),reading);reading.css={display:'block',visibility:'visible',opacity:'1',overflowX:'hidden',overflowY:'auto'};
+const v={root,reading,body,kind:'office',path:'a.docx',leaf:{},cards:new Map()};p.mdReadingLeaf=()=>v;p.officeResolve=()=>({el:body});p.officeBox=(v,a)=>a.r;
+assert.equal(p.bulkReaderAnchor(v,{type:'office-note',path:v.path,r:rect(300,900,0,0)}),null);
+assert.ok(p.bulkReaderAnchor(v,{type:'office-note',path:v.path,r:rect(300,300,0,0)}));
+assert.deepEqual(p.bulkReaderAnchor(v,{type:'office-region',path:v.path,r:rect(300,650,200,150)}),rect(300,650,200,50));
+p.mdFindRange=(v,a)=>({startContainer:{nodeType:1,...body},getClientRects:()=>a.rs});
+assert.equal(p.bulkReaderAnchor(v,{type:'office-highlight',path:v.path,rs:[rect(200,20,100,10)]}),null);
+assert.ok(p.bulkReaderAnchor(v,{type:'office-highlight',path:v.path,rs:[rect(200,200,100,10)]}));
+v.kind='pptx';p.mdPptSlideNumber=()=>2;assert.equal(p.bulkReaderAnchor(v,{type:'office-highlight',path:v.path,mdAnchor:{slideNumber:1},rs:[rect(200,200,100,10)]}),null);
+const frame=el(rect(100,150,700,550),reading),entry={r:{}},ev={...v,kind:'epub',readerHost:reading,frames:new Map([[frame,{frame,ranges:new Map([['e',entry]])}]])};p.epubAdapter={markerRects:()=>[rect(50,600,100,20)]};assert.equal(p.bulkReaderAnchor(ev,{id:'e',type:'epub-highlight'}),null);p.epubAdapter.markerRects=()=>[rect(50,100,100,20)];assert.ok(p.bulkReaderAnchor(ev,{id:'e',type:'epub-highlight'}));
+const c={...el(rect(0,0,280,190)),style:{}};v.cards.set('n',c);p.bulkPlaceReaderCard(v,{id:'n'},rect(300,300,20,20));assert.equal(c.style.right,'auto');assert.ok(Number.parseFloat(c.style.top)>=0);assert.ok(Number.parseFloat(c.style.left)>=0);
+(async()=>{v.kind='office';v.cards.clear();const notes=[{id:'in',type:'office-note',path:v.path,r:rect(300,300,0,0)},{id:'out',type:'office-note',path:v.path,r:rect(300,900,0,0)},{id:'manual',type:'office-note',path:v.path,r:rect(400,300,0,0)}];v.cards.set('manual',c);p.mdViews=new Map([[v.leaf,v]]);p.app={workspace:{activeLeaf:v.leaf}};p.db={items:notes};p.mdLookup=()=>null;p.mdCard=(v,a,r,focus,point)=>{assert.equal(focus,false);assert.ok(point.x&&point.y);v.cards.set(a.id,{...el(rect(0,0,280,190)),style:{}});};const opened=await p.openVisibleReaderCards(v.path,notes);assert.deepEqual([...opened],['in']);assert.ok(v.cards.has('manual'));assert.ok(!v.cards.has('out'));console.log('PASS: viewport clipping, Word notes/regions/text, PPT slide check, EPUB frame geometry, card placement, bulk selection and existing-card preservation');})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,7 +1,7 @@
 {
   "id": "noctilucent",
   "name": "Noctilucent",
-  "version": "0.2.4",
+  "version": "0.2.7",
   "minAppVersion": "1.12.0",
   "description": "Local PDF, Office Viewer, Markdown Reading View and experimental ePub Reader annotations, with non-destructive Markdown export and Traditional Chinese/English UI.",
   "author": "AOI",

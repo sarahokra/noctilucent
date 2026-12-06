@@ -4,7 +4,7 @@
 
 A reading-first Obsidian plugin for highlighting, in-context annotations, flexible reading tools, and customizable Markdown exports.
 
-**Version:** 0.2.4 · **Platform:** Desktop · **License:** MIT · **Minimum Obsidian:** 1.12.0
+**Version:** 0.2.7 · **Platform:** Desktop · **License:** MIT · **Minimum Obsidian:** 1.12.0
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
@@ -20,16 +20,15 @@ Created for reading academic literature in Obsidian, Noctilucent brings highligh
 
 **The annotation tool should adapt to the reader, not the reader to the annotation tool.**
 
-## What's new in v0.2.4
+## What's new in v0.2.7
 
-Since the public v0.1.9 release:
-- Three floating toolbar layouts: vertical, horizontal and collapsed icon.
-- Independent toolbar layout, position, color and continuous highlighting in each live reading view.
-- Three annotation display modes: collapsed, text preview and editable cards.
-- Seven Markdown export layouts, two grouping modes and customizable fields and destination.
-- Experimental EPUB integration, including image-region styles, opacity, copying and adjustment.
-- Markdown fenced and inline code highlighting in Reading View.
-- Independent document-format switches, PDF performance improvements, and improved sidebar focus and EPUB card placement.
+Since the public v0.2.4 release:
+- Four floating toolbar layouts (vertical, horizontal, two-row and collapsed), small/large sizing, and a draggable collapsed icon; click to expand.
+- Experimental Word and PowerPoint free notes and rectangular area highlighting, with adaptive high-resolution image capture and Word reflow anchoring/rebinding.
+- Bidirectional navigation between annotations and the open sidebar in PDF, EPUB, Markdown, Word and PowerPoint; visual feedback starts after sidebar scrolling finishes.
+- Improved Markdown nested-list selection and source ordering, and visible-only bulk card opening and placement.
+- Configurable Enter behavior for note editing, with IME and save-failure protection.
+- Configurable backup retention, backup inventory and normal-backup cleanup with recovery snapshots protected.
 
 ## Core features
 
@@ -41,19 +40,21 @@ Choose from yellow, orange, pink, green, blue, purple, cyan and gray. Assign you
 
 ### 3. Three annotation tools
 - Text highlighting for important passages.
-- Free-position notes in PDF; text-anchored free notes in EPUB.
-- Area highlighting for PDF figures, tables and non-text content, and individual supported EPUB images.
+- Free-position notes in PDF; experimental free notes in Word and PowerPoint; text-anchored free notes in EPUB.
+- Area highlighting for PDF figures, tables and non-text content, experimental rectangular regions in Word and PowerPoint, and individual supported EPUB images.
 
 PDF and EPUB image-region marks offer translucent fill, colored border, or fill plus border, adjustable fill opacity, area adjustment and image copying where supported.
 
 ### 4. Flexible floating toolbar
-Drag the toolbar and cycle through vertical, horizontal and collapsed-icon modes. In split views, layout, position, selected color and continuous highlighting are independent. Special tools such as PDF drawing and PDF/Markdown erasers retain exclusive behavior. Annotation records remain shared. Eraser and session-based undo/redo help correct supported operations; not every deletion is undoable.
+Drag the toolbar and cycle through vertical, horizontal, two-row and collapsed-icon modes. Choose small or large sizing. Drag the collapsed icon to reposition it, or click to expand. In split views, layout, position, selected color and continuous highlighting are independent. Special tools such as PDF drawing and PDF/Markdown erasers retain exclusive behavior. Annotation records remain shared. Eraser and session-based undo/redo help correct supported operations; not every deletion is undoable.
 
 ### 5. Three annotation display modes
-Use the sidebar control to cycle **collapsed → text preview → editable cards → collapsed**. Preview shows concise note text near visible markers without opening full editors. Cards support editing. Normal hover previews remain available.
+Use the sidebar control to cycle **collapsed → text preview → editable cards → collapsed**. Preview shows concise note text near visible markers without opening full editors. Cards support editing. Normal hover previews remain available. Bulk card opening targets visible annotations; Enter behavior is configurable.
 
 ### 6. Annotation sidebar
 Search quotations and notes, filter by color, sort by document order or creation time, navigate to resolvable anchors, edit notes and colors, pin important items (up to three per document), switch list density, copy annotations, lock the current document and use bulk deletion with a backup safeguard.
+
+Click a rendered annotation to locate it in the open sidebar, or select a sidebar item to navigate to its resolvable source. Sidebar feedback appears after scrolling completes.
 
 ### 7. Research-oriented Markdown export
 Export quotations and notes into independent snapshots for literature reviews, reports and study notes.
@@ -76,9 +77,9 @@ Each layout supports document order + pinned items or color grouping. Six styled
 |---|---|---|---|---|
 | Text highlights and notes | Yes | Yes | Preview | Preview |
 | Continuous highlighting | Yes | Yes | Preview | Preview |
-| Free notes | Yes | — | — | Text-anchored preview |
-| Area highlighting | Yes | — | — | Single image preview |
-| Image copying | Yes | — | — | Preview |
+| Free notes | Yes | — | Preview | Text-anchored preview |
+| Area highlighting | Yes | — | Preview | Single image preview |
+| Image copying | Yes | — | Preview | Preview |
 | Sidebar and Markdown export | Yes | Yes | Preview | Preview |
 
 Markdown support is Reading View only, including supported fenced code blocks and inline code. Office support requires Office Viewer. Individual format switches are available.
@@ -89,7 +90,7 @@ Requires caronchen's [ePub Reader](https://github.com/caronchen/obsidian-epub-pl
 Supports text highlights, comments, continuous highlighting, text-anchored free notes, individual HTML images and supported inline SVG regions, three region styles, 5–60% fill opacity, moving/resizing within an image, PNG copying and image-plus-note copying where accessible, sidebar and export. Cross-chapter navigation requires opening the chapter manually. Other EPUB readers are not automatically supported.
 
 ### 10. Local data and source protection
-Annotations live in the plugin's local data.json rather than rewriting source documents. No account or API key is required for these features. Bulk deletion creates a backup; undo/redo history is session-based.
+Annotations live in the plugin's local data.json rather than rewriting source documents. No account or API key is required for these features. Bulk deletion creates a backup; undo/redo history is session-based. Backup retention and inventory are configurable; normal backups can be cleared while recovery snapshots are protected.
 
 ## Compatibility with other plugins
 Zotlit can be used to open Zotero PDFs; Office Viewer and ePub Reader provide their respective document views. Vittra may be used for translation alongside reading. These are not required for core PDF functionality; compatibility depends on local viewer versions and configurations.
@@ -97,7 +98,7 @@ Zotlit can be used to open Zotero PDFs; Office Viewer and ePub Reader provide th
 ## Installation
 
 ### Community Plugins
-Open Obsidian Settings → Community plugins, search for Noctilucent, install and enable. Existing users can update once v0.2.4 is released.
+Open Obsidian Settings → Community plugins, search for Noctilucent, install and enable. Existing users can update to v0.2.7 once released.
 
 ### Manual installation
 Download main.js, manifest.json and styles.css from [GitHub Releases](https://github.com/sarahokra/noctilucent/releases) and place them in `<vault>/.obsidian/plugins/noctilucent/`. Reload Obsidian and enable the plugin. Desktop only, minimum declared Obsidian version 1.12.0.
